@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Footlin: Football Star</title>
+<meta name="description" content="Juggle, volley and kick a football from the park all the way to outer space. Coming soon for iPhone and iPad.">
+<meta name="theme-color" content="#0d1338">
+<meta property="og:title" content="Footlin: Football Star">
+<meta property="og:description" content="How far can one kick go? Juggle, volley and fly a football from the park pitch to the alien worlds.">
+<meta property="og:image" content="https://paradox0121.github.io/footlin/share.jpg">
+<meta property="og:url" content="https://paradox0121.github.io/footlin/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="./"><img src="icon.png" alt="" width="40" height="40"><span class="wordmark">FOOT<span>LIN</span></span></a>
+  <nav aria-label="Site"><a href="support.html">Help</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1>How far can one kick go?</h1>
+      <p class="lead">Juggle the ball, time your volley and send it from the park pitch, through the clouds and out to the alien worlds.</p>
+      <!-- When Footlin is live, swap this pill for Apple's "Download on the App Store" badge linking to the app. -->
+      <p class="store"><span class="store-pill">Coming soon to the App Store</span><span class="store-note">Free on iPhone and iPad</span></p>
+    </div>
+    <div class="hero-shot">
+      <svg class="flight" viewBox="0 0 600 200" aria-hidden="true">
+        <defs><mask id="reveal" maskUnits="userSpaceOnUse" x="-20" y="-20" width="640" height="240">
+          <path d="M60 200 C190 70 400 0 566 34" fill="none" stroke="#fff" stroke-width="14" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">
+            <animate attributeName="stroke-dashoffset" from="1" to="0" begin=".35s" dur="1.5s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".25 .6 .3 1"/>
+          </path>
+        </mask></defs>
+        <path class="trail" d="M60 200 C190 70 400 0 566 34" mask="url(#reveal)"/>
+        <g opacity="0" style="filter:drop-shadow(0 0 8px rgba(255,182,39,.85))">
+          <set attributeName="opacity" to="1" begin=".35s" fill="freeze"/>
+          <animateMotion path="M60 200 C190 70 400 0 566 34" begin=".35s" dur="1.5s" fill="freeze" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".25 .6 .3 1"/>
+          <circle r="11" fill="#fff" stroke="#0b0e22" stroke-width="2.5"/>
+          <path d="M0 -4.6 4.4 -1.4 2.7 3.7 -2.7 3.7 -4.4 -1.4Z" fill="#0b0e22"/>
+        </g>
+      </svg>
+      <div class="phone"><img src="shot-space.webp" width="1434" height="660" alt="Footlin on iPhone: the ball 520 metres out, flying through space above the Earth"></div>
+    </div>
+  </div>
+  <div class="pitch" aria-hidden="true"><div class="tape"><span>0 m</span><span>250 m</span><span>500 m</span><span>750 m</span><span>1 km</span><span>Space</span></div></div>
+</section>
+
+<section class="moments wrap" aria-label="What you do in Footlin">
+  <article class="moment">
+    <img src="shot-fire.webp" width="1434" height="660" loading="lazy" alt="A volleyed ball on fire, flying over the city stadium at night">
+    <div><h2>One tap to strike</h2><p>Tap to keep the ball up. Tap again when it drops into the ring to volley it, then hold to glide and let go to dive for extra distance.</p></div>
+  </article>
+  <article class="moment">
+    <img src="shot-alien.webp" width="1434" height="660" loading="lazy" alt="An alien footballer kicking the ball on through the Alien Galaxy">
+    <div><h2>Blast off to space</h2><p>Catch a Star Ball and rocket past the clouds, into space and on to the Alien Galaxy. Some of the locals play too.</p></div>
+  </article>
+  <article class="moment">
+    <img src="shot-freekick.webp" width="1434" height="660" loading="lazy" alt="Lining up a free kick over a wall of defenders">
+    <div><h2>VAR says: free kick</h2><p>After a long kick, VAR can hand you a free kick. Curl it over the wall to keep the kick going.</p></div>
+  </article>
+  <article class="moment">
+    <img src="shot-cup.webp" width="1434" height="660" loading="lazy" alt="The County Cup table with Footlin FC in first place">
+    <div><h2>Win the cups</h2><p>Five kicks against three rival teams. Win cups, upgrade every part of your kick and work your way from the Park Pitch to the Moon Bowl.</p></div>
+  </article>
+  <div class="closing">
+    <img src="icon.png" alt="" width="88" height="88">
+    <div><h2>Footlin: Football Star</h2><p>Free on iPhone and iPad, with optional in-app purchases.</p></div>
+    <span class="store-pill">Coming soon to the App Store</span>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <nav aria-label="Footer"><a href="./">Home</a><a href="support.html">Help</a><a href="privacy.html">Privacy policy</a><a href="mailto:sachinmukherjee05@gmail.com?subject=Footlin">Contact</a></nav>
+  <p>© 2026 Sachin Mukherjee, Toronto</p>
+</div></footer>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const s = document.querySelector('.flight'); if (s && s.setCurrentTime) { s.setCurrentTime(5); s.pauseAnimations(); } }
+</script>
+</body>
+</html>

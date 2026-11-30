@@ -1,0 +1,136 @@
+/* Footlin website. Night match under floodlights: navy sky, LED amber, mown-grass pitch. */
+@font-face{font-family:"Lilita One";src:url(fonts/lilita-one.woff) format("woff");font-display:swap}
+@font-face{font-family:"Figtree";font-weight:400 800;src:url(fonts/figtree.woff) format("woff");font-display:swap}
+
+:root{
+  --night:#0d1338;     /* sky at the top of the page */
+  --deep:#0a0f2e;      /* everything below the pitch */
+  --horizon:#2846b8;   /* floodlight haze above the grass */
+  --white:#f5f7ff;
+  --mist:#b3bce6;
+  --amber:#ffb627;     /* stadium LED boards, the ball's path */
+  --grass-a:#2f9e4e;
+  --grass-b:#298f45;
+  --edge:rgba(255,255,255,.1);
+  --wrap:1120px;
+  --gutter:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{background:var(--deep);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--white);background:var(--deep);font:400 18px/1.6 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--amber);text-underline-offset:3px}
+a:hover{color:#ffc95c}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+
+/* Top bar */
+.top{background:var(--night)}
+.bar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:var(--wrap);margin:0 auto;padding:18px var(--gutter)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white)}
+.brand img{width:40px;height:40px;border-radius:10px}
+.wordmark{font:400 26px/1 "Lilita One",system-ui,sans-serif;letter-spacing:.01em;color:var(--white)}
+.wordmark span{color:var(--amber)}
+.bar nav{display:flex;gap:4px}
+.bar nav a{color:var(--mist);text-decoration:none;font-weight:700;font-size:16px;padding:8px 12px;border-radius:999px}
+.bar nav a:hover{color:var(--white);background:rgba(255,255,255,.06)}
+.bar nav a[aria-current=page]{color:var(--white);background:rgba(255,255,255,.1)}
+
+/* Home: the hero is a night pitch, and the ball's flight leaves the phone */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(60% 55% at 78% 100%,rgba(84,120,255,.45),transparent 70%),
+  linear-gradient(180deg,var(--night) 0%,#14205e 55%,var(--horizon) 100%)}
+.hero::before{content:"";position:absolute;inset:0 0 40% 0;pointer-events:none;opacity:.8;background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 8%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 47% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 12%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 82% 6%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 91% 30%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 7% 42%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 38% 40%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 72% 36%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 55% 4%,#fff 50%,transparent 51%)}
+.hero-in{position:relative;z-index:2;max-width:var(--wrap);margin:0 auto;padding:clamp(24px,5vw,64px) var(--gutter) 0;display:grid;gap:clamp(28px,4vw,48px);align-items:end;margin-bottom:calc(-1 * clamp(44px,6vw,76px))}
+.hero h1{margin:0;font:400 clamp(46px,7.4vw,84px)/.96 "Lilita One",system-ui,sans-serif;letter-spacing:.005em;max-width:9.5em;text-wrap:balance}
+.lead{margin:18px 0 0;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#dde3ff;max-width:30em}
+.store{margin:28px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.store-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:14px;background:var(--white);color:var(--deep);font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.store-pill svg{width:18px;height:18px;flex:none}
+.store-note{color:var(--mist);font-weight:600;font-size:16px}
+.hero-copy{padding-bottom:clamp(64px,9vw,120px)}
+.hero-shot{position:relative}
+.flight{position:absolute;left:4%;right:-2%;bottom:88%;width:98%;height:auto;overflow:visible;pointer-events:none}
+.flight .trail{fill:none;stroke:var(--amber);stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 13}
+.phone{position:relative;border-radius:clamp(26px,4vw,48px);padding:clamp(7px,1vw,12px);background:#05081a;box-shadow:0 0 0 2px #3a4378,0 0 0 4px #10163d,0 40px 80px rgba(4,8,30,.55)}
+.phone img{width:100%;aspect-ratio:1434/660;object-fit:cover;border-radius:clamp(19px,3vw,36px)}
+.phone::after{content:"";position:absolute;left:clamp(14px,2vw,24px);top:50%;width:clamp(6px,.8vw,10px);height:30%;transform:translateY(-50%);border-radius:99px;background:#05081a}
+.pitch{position:relative;height:clamp(120px,14vw,172px);background:repeating-linear-gradient(90deg,var(--grass-a) 0 clamp(56px,7vw,96px),var(--grass-b) clamp(56px,7vw,96px) clamp(112px,14vw,192px));border-top:4px solid rgba(255,255,255,.88)}
+.tape{position:absolute;left:0;right:0;bottom:16px;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter);display:flex;justify-content:space-between;color:rgba(255,255,255,.85);font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}
+.tape span{position:relative;padding-top:14px}
+.tape span::before{content:"";position:absolute;left:50%;top:0;width:2px;height:9px;background:rgba(255,255,255,.7)}
+
+/* Home: what you do in the game */
+.moments{padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(32px,5vw,64px)}
+.moment{display:grid;gap:20px 56px;align-items:center;margin:0 0 clamp(48px,7vw,88px)}
+.moment img{border-radius:20px;box-shadow:0 0 0 1px var(--edge),0 24px 60px rgba(0,0,0,.35)}
+.moment h2{margin:0 0 8px;font:400 clamp(30px,3.4vw,40px)/1.05 "Lilita One",system-ui,sans-serif;letter-spacing:.005em}
+.moment p{margin:0;color:#d4dbfb;max-width:30em}
+.closing{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;padding:clamp(28px,4vw,40px);border-radius:28px;background:linear-gradient(120deg,#16206a,#1d2c86);box-shadow:inset 0 0 0 1px var(--edge)}
+.closing img{width:88px;height:88px;border-radius:22px}
+.closing h2{margin:0;font:400 clamp(26px,3vw,34px)/1.1 "Lilita One",system-ui,sans-serif}
+.closing p{margin:4px 0 0;color:var(--mist)}
+.closing .store-pill{margin-left:auto}
+
+/* Help and privacy */
+.page-head{background:linear-gradient(180deg,var(--night),#121b52);padding-bottom:clamp(36px,5vw,56px)}
+.page-head h1{margin:clamp(20px,4vw,48px) 0 0;font:400 clamp(44px,6vw,68px)/1 "Lilita One",system-ui,sans-serif;letter-spacing:.005em}
+.page-head .lead{max-width:34em}
+.grass{height:12px;background:repeating-linear-gradient(90deg,var(--grass-a) 0 64px,var(--grass-b) 64px 128px);border-top:3px solid rgba(255,255,255,.88)}
+.text{padding-top:clamp(32px,5vw,56px);padding-bottom:clamp(40px,6vw,72px)}
+.text>*{max-width:44rem}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:26px}
+.button{display:inline-block;padding:13px 22px;border-radius:14px;background:var(--amber);color:#1b1300;font-weight:800;font-size:17px;text-decoration:none}
+.button:hover{background:#ffc54f;color:#1b1300}
+.contact .addr{color:var(--mist);font-weight:600}
+.faq h2,.text h2{margin:0 0 12px;font:400 30px/1.1 "Lilita One",system-ui,sans-serif;letter-spacing:.005em}
+.faq details{border-bottom:1px solid var(--edge)}
+.faq details:first-of-type{border-top:1px solid var(--edge)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 2px;font-weight:700;font-size:19px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--amber),var(--amber)) center/14px 2.5px no-repeat,linear-gradient(var(--amber),var(--amber)) center/2.5px 14px no-repeat;transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;color:#d4dbfb;max-width:38em}
+.faq b,.policy b{color:var(--white)}
+.policy .updated{margin:10px 0 0;color:var(--mist);font-weight:600}
+.policy .short{margin:0 0 40px;padding:22px 26px;border-radius:20px;background:#141c55;box-shadow:inset 0 0 0 1px var(--edge)}
+.policy .short h2{font-size:24px;margin:0 0 6px}
+.policy .short ul{margin:0;padding-left:20px}
+.policy .short li{margin:6px 0}
+.policy h2{margin-top:36px}
+.policy p,.policy li{color:#d4dbfb}
+.policy ul{padding-left:22px}
+.policy li{margin:6px 0}
+
+/* Footer */
+.foot{border-top:1px solid var(--edge)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding-top:28px;padding-bottom:36px;font-size:15px;color:var(--mist)}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot a{color:var(--mist);text-decoration:none;font-weight:600}
+.foot a:hover{color:var(--white)}
+.foot p{margin:0}
+
+@media (min-width:900px){
+  .hero-in{grid-template-columns:5fr 7fr}
+  .moment{grid-template-columns:7fr 5fr}
+  .moment:nth-child(even) img{order:2}
+  .moment:nth-child(even){grid-template-columns:5fr 7fr}
+}
+@media (max-width:899px){
+  .hero-copy{padding-bottom:clamp(56px,10vw,72px)}
+  .closing .store-pill{margin-left:0}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .wordmark{font-size:23px}
+  .bar nav a{padding:8px 10px}
+  .tape span:nth-child(even){visibility:hidden}
+}
+@media (prefers-reduced-motion:reduce){
+  .faq summary::after{transition:none}
+}
